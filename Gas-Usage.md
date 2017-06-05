@@ -10,11 +10,15 @@ The issue is multiple fold:
 In order to evalute optimisations (and refactoring) we need to keep record of gas usage and compare it time time.
 
 ### as of 5-Jun-2017 (gastest_001 tag)
-| | 1 player after deploy            | 1 player | 4 players winner | 2 players No winner | 10 players  winner | 10 players No winner |
-|----------------------------------|----------|------------------|---------------------|--------------------|----------------------|---------|
-| Starting round (by 1st player)   | 165,900  | 166,212          | 151,212             | 151,212            | 151,212              | 151,212 |
-| Placing 1st Bet                  | 174,989  | 160,660          | 160,660             | 160,660            | 160,660              | 160,660 |
-| Placing 2nd and consecutive bets |          |                  | 145,660             | 145,660            | 145,660              | 145,660 |
-| 1st _callback                    |          |                  | 88,179              | 88,179             | 88,179               | 88,179  |
-| consecutive callbacks            |          |                  | 73,179              | 73,179             | 73,179               | 73,179  |
-| Last _callback (closing round)   | 199,738  | 199,738          | 299,160             | 223,114            | **528,196**              | 274,408 |
+| After deploy                     | later   | with  winner | no winner | with  winner | no winner |           | 
+|----------------------------------|---------|--------------|-----------|--------------|-----------|-----------| 
+| Number of players                | 1       | 1            | 4         | 4            | 10        | 10        | 
+| Starting round (by 1st player)   | 165,900 | 166,212      | 151,212   | 151,212      | 151,212   | 151,212   | 
+| Placing 1st Bet                  | 174,989 | 160,660      | 160,660   | 160,660      | 160,660   | 160,660   | 
+| Placing 2nd and consecutive bets |         |              | 145,660   | 145,660      | 145,660   | 145,660   | 
+| 1st _callback                    |         |              | 88,179    | 88,179       | 88,179    | 88,179    | 
+| consecutive callbacks            |         |              | 73,179    | 73,179       | 73,179    | 73,179    | 
+| Last _callback (closing round)   | 199,738 | 199,738      | 299,160   | 223,114      | 528,196   | 274,408   | 
+|                                  |         |              |           |              |           |           | 
+| Total gas cost in gas            | 540,627 | 526,610      | 1,282,549 | 1,206,503    | 2,824,619 | 2,570,831 | 
+| Per player gas cost in gas       | 540,627 | 526,610      | 320,637   | 301,626      | 282,462   | 257,083   | 
