@@ -3,7 +3,7 @@ The first pass approach has number of potential issues:
 * the 3rd party (Oraclize) is able to read the bets
 * the 3rd party (Oraclize) may be able to alter the bets
 * the 3rd party (Oraclize) may fail to deliver some (or all) clear-text bets. In this case, the round is couldn't be closed. Though there is a function with closeRound with which can be called by the contract owner
-* It may cost too much gas to close a large round. Should make it iterative.
+* It may cost too much gas to close a large round. Should make it iterative. See: [Gas usage considerations](../Gas-Usage)
 * We can only end the rounds in a given future time. Having a target Player number might be better for multiple reasons (incentify players to invite other players and no strategic advantage to bet last minute because number of players is fixed )  
 Potential solution could be a custom  service which can reveal bet at any time by the request of the contract.
 
